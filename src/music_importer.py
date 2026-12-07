@@ -569,13 +569,20 @@ def main():
 
     config = load_config()
 
-    # 1. Настройка адреса API
+    # 1. Выбор режима работы
+    print("\nВыберите режим работы:")
+    print(f"  {Fore.GREEN}[1]{Style.RESET_ALL} Скачать в папку и загрузить в API")
+    print(f"  {Fore.GREEN}[2]{Style.RESET_ALL} Только скачать в папку (без API)")
+    mode_choice = input("Ваш выбор (1 или 2, Enter = 1): ").strip()
+    use_api = mode_choice != "2"
+
     current_api = config.get("api_url", "http://localhost:8080")
-    print(f"\nТекущий адрес вашего API сервера: {Fore.GREEN}{current_api}{Style.RESET_ALL}")
-    new_api = input("Введите новый адрес (или Enter, чтобы оставить текущий): ").strip()
-    if new_api:
-        current_api = new_api
-        config["api_url"] = current_api
+    if use_api:
+        print(f"\nТекущий адрес вашего API сервера: {Fore.GREEN}{current_api}{Style.RESET_ALL}")
+        new_api = input("Введите новый адрес (или Enter, чтобы оставить текущий): ").strip()
+        if new_api:
+            current_api = new_api
+            config["api_url"] = current_api
 
     # 2. Настройка папки для сохранения
     current_dir = Path(config.get("output_dir", Path.home() / "Music" / "DownloadedTracks"))
@@ -605,8 +612,9 @@ def main():
         if not track_data:
             continue
 
-        # Загружаем в API
-        upload_to_api(current_api, track_data)
+        # Загружаем в API, если выбран режим с API
+        if use_api:
+            upload_to_api(current_api, track_data)
 
 
 if __name__ == "__main__":
@@ -617,3 +625,5 @@ if __name__ == "__main__":
     except Exception as e:
         logger.error(f"Критическая ошибка: {e}")
         print(f"\n{Fore.RED}Произошла ошибка: {e}{Style.RESET_ALL}")
+        if getattr(sys, "frozen", False):
+            input("Нажмите Enter для выхода...")
