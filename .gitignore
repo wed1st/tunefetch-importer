@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Configs, secrets & cookies
+.env
+music_config.json
+src/music_config.json
+cookies.txt
+src/cookies.txt
+
+# Logs
+*.log
+
+# Downloaded media & temp files
+*.mp3
+*.jpg
+*.jpeg
+*.png
+*.lrc
+temp_*
+tracks/
+data/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,5 @@
+yt-dlp>=2024.12.0
+requests>=2.31.0
+mutagen>=1.47.0
+colorama>=0.4.6
+imageio-ffmpeg>=0.5.1
